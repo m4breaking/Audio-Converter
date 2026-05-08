@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video to Audio Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+    <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎬 Video to Audio Converter</h1>
+            <button id="themeToggle" class="theme-btn">🌙</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-content">
+                    <div class="icon">📁</div>
+                    <h2>Drag & Drop Video Files</h2>
+                    <p>or click to browse</p>
+                    <p class="formats">MP4, AVI, MOV, MKV, WebM</p>
+                </div>
+            </div>
+            <input type="file" id="fileInput" multiple accept="video/*" hidden>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settingsSection" class="settings-section hidden">
+            <div class="settings-card">
+                <h3>Conversion Settings</h3>
+                <div class="settings-row">
+                    <label>Quality:</label>
+                    <select id="qualitySelect">
+                        <option value="128">128 kbps</option>
+                        <option value="192">192 kbps</option>
+                        <option value="256">256 kbps</option>
+                        <option value="320" selected>320 kbps</option>
+                    </select>
+                    <button id="convertAllBtn" class="convert-btn">Convert All</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Files List -->
+        <section id="filesSection" class="files-section hidden">
+            <div class="files-card">
+                <h3>Files to Convert</h3>
+                <div id="filesList" class="files-list"></div>
+                <div class="actions-row">
+                    <button id="clearBtn" class="clear-btn">Clear All</button>
+                    <button id="downloadAllBtn" class="download-btn hidden">Download All (ZIP)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Loading FFmpeg...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Free & Private • Powered by FFmpeg.wasm</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

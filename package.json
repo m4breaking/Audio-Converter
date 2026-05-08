@@ -1,0 +1,12 @@
+{
+  "name": "video-to-audio-converter",
+  "version": "1.0.0",
+  "description": "Free video to audio converter using FFmpeg.wasm",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["video", "audio", "converter", "ffmpeg"],
+  "author": "",
+  "license": "MIT"
+}
