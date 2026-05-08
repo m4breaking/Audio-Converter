@@ -1,10 +1,10 @@
 // Service Worker for PWA
 const CACHE_NAME = 'video-converter-v1';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/script.js',
+  './',
+  './index.html',
+  './style.css',
+  './script.js',
   'https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js',
   'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
 ];
